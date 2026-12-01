@@ -2,8 +2,8 @@
 #include "../../include/TitanReset/TRConstants.hpp"
 
 tr_sensor::tr_sensor(tr_vector2 offset, int port) :
-            offset(offset),
-            sensor(port)
+            pros::Distance(port),
+            offset(offset)
 {}
 
 float tr_sensor::relative_square(float heading)
@@ -19,8 +19,8 @@ float tr_sensor::relative_square(float heading)
 
 tr_conf_pair<float> tr_sensor::distance()
 {
-    int sensor_reading = sensor.get_distance();
-    float sensor_confidence = (sensor.get_confidence() / confidence_domain);
+    int sensor_reading = get_distance();
+    float sensor_confidence = (get_confidence() / confidence_domain);
     if (sensor_reading == err_reading_value) return tr_conf_pair<float>(err_reading_value, 0.0);
 
     return tr_conf_pair<float>(sensor_reading * mm_inch_conversion_factor, sensor_confidence);
@@ -28,8 +28,8 @@ tr_conf_pair<float> tr_sensor::distance()
 
 tr_conf_pair<float> tr_sensor::distance(float heading)
 {
-    int sensor_reading = sensor.get_distance();
-    float sensor_confidence = (sensor.get_confidence() / confidence_domain);
+    int sensor_reading = get_distance();
+    float sensor_confidence = (get_confidence() / confidence_domain);
     if (sensor_reading == err_reading_value) return tr_conf_pair<float>(err_reading_value, 0.0);
 
     auto reading = sensor_reading * mm_inch_conversion_factor;

@@ -6,7 +6,7 @@
 /**
  * @brief Distance sensor wrapper class used for distance sensor resets.
  */
-class tr_sensor
+class tr_sensor : pros::Distance
 {
     /**
      * Offset vector of the TitanReset sensor.
@@ -14,11 +14,6 @@ class tr_sensor
      * Y is the perpendicular offset (left or right of the way the sensor is facing) of the sensor from the center of the robot to the sensor
      */
     const tr_vector2 offset;
-
-    /**
-     * Pros distance sensor object.
-     */
-    pros::Distance sensor;
 
 public:
 
