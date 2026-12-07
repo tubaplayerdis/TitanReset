@@ -380,7 +380,9 @@ void tr_chassis::update_display(tr_chassis* chassis)
     bool south = chassis->is_sensor_used(SOUTH);
     bool west = chassis->is_sensor_used(WEST);
 
-    float heading = quadrant_recursive(chassis->imu->get_heading());
+    tr_vector3 pose_lem = chassis->chassis->getPose();
+
+    float heading = quadrant_recursive(pose_lem.z);
 
     float dis_n = chassis->north->distance(heading).get_value();
     float dis_e = chassis->east->distance(heading).get_value();
@@ -390,8 +392,6 @@ void tr_chassis::update_display(tr_chassis* chassis)
     tr_conf_pair<tr_vector3> position = chassis->get_position_calculation(chassis->get_quadrant());
     std::string quads = chassis->get_quadrant_string(chassis->get_quadrant());
     std::string squad = chassis->get_quadrant_string(chassis->sensor_relevancy());
-
-    tr_vector3 pose_lem = chassis->chassis->getPose();
 
     pros::lcd::print(0, "SQ: %s, %s", quads.c_str(), squad.c_str());
     pros::lcd::print(1, "SU: N %i, E %i, S %i, W %i", north, east, south, west);

@@ -1,12 +1,16 @@
 #include "../../include/TitanReset/TRSensor.hpp"
 #include "../../include/TitanReset/TRConstants.hpp"
 
-tr_sensor::tr_sensor(tr_vector2 offset, int port) :
-            pros::Distance(port),
-            offset(offset)
+tr_sensor_abstract::tr_sensor_abstract(tr_vector2 voffset) :
+            offset(voffset)
 {}
 
-float tr_sensor::relative_square(float heading)
+tr_sensor::tr_sensor(tr_vector2 offset, int port) :
+            pros::Distance(port),
+            tr_sensor_abstract(offset)
+{}
+
+float tr_sensor_abstract::relative_square(float heading)
 {
     float wrapped = fmod(heading, 360.0f);
     if (wrapped < 0) wrapped += 360.0f;

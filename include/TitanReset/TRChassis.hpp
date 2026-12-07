@@ -252,11 +252,10 @@ private:
     /** 
      * Sensors
      */
-    tr_sensor* north;
-    tr_sensor* east;
-    tr_sensor* south;
-    tr_sensor* west;
-    pros::Imu* imu;
+    tr_sensor_abstract* north;
+    tr_sensor_abstract* east;
+    tr_sensor_abstract* south;
+    tr_sensor_abstract* west;
 
     /** 
      * Drivebase reference
