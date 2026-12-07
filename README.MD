@@ -1,4 +1,4 @@
-# TitanReset - 38535A
+# TitanReset - 38535A & ROSE
 
 #### PROS library that adds DSR (distance sensor reset) functionality to your robot. Created by V5RC Team 38535A
 
