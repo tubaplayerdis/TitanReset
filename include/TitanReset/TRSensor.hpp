@@ -9,17 +9,11 @@
 class tr_sensor_abstract
 {
 protected:
-    /**
-     * Offset vector of the TitanReset sensor.
-     * X is the parrallel offset (the way it is facing) of the sensor from the center of the robot to the sensor
-     * Y is the perpendicular offset (left or right of the way the sensor is facing) of the sensor from the center of the robot to the sensor
-     */
-    const tr_vector2 offset;
 
     /**
-     * Protected constructor for use by subclasses only
+     * Constructor for use by subclasses only
      */
-    tr_sensor_abstract(tr_vector2 voffset);
+    tr_sensor_abstract();
 
 public:
 
@@ -48,6 +42,13 @@ public:
  */
 class tr_sensor : public pros::Distance, public tr_sensor_abstract
 {
+    /**
+     * Offset vector of the TitanReset sensor.
+     * X is the parrallel offset (the way it is facing) of the sensor from the center of the robot to the sensor
+     * Y is the perpendicular offset (left or right of the way the sensor is facing) of the sensor from the center of the robot to the sensor
+     */
+    const tr_vector2 offset;
+
 public:
 
     /**

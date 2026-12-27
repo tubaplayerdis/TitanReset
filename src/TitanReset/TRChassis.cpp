@@ -45,7 +45,7 @@ void tr_chassis::set_active_sensors(int sensors)
     active_sensors |= sensors;
 }
 
-tr_chassis::tr_chassis(tr_drivebase_abstract* chas ,std::array<tr_sensor *,4> sensors, const float field_radius) : active_sensors(0), b_display(false), location_task(nullptr), wall_cord(field_radius)
+tr_chassis::tr_chassis(tr_drivebase_abstract* chas ,std::array<tr_sensor_abstract*,4> sensors, const float field_radius) : active_sensors(0), b_display(false), location_task(nullptr), wall_cord(field_radius)
 {
     north = sensors.at(0);
     east = sensors.at(1);
